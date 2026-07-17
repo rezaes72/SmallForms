@@ -1,0 +1,66 @@
+@page "/form"
+
+<PageTitle>Form</PageTitle>
+
+<h1>Form</h1>
+
+@foreach (var question in questions)
+{
+    var qIndex = questions.IndexOf(question);
+
+    <br />
+
+    <BitTextField Placeholder="Question"
+                  Multiline="true"
+                  Rows="3"
+                  @bind-Value="question.Text" />
+
+    <br />
+
+    @foreach (var option in question.Options)
+    {
+        var oIndex = question.Options.IndexOf(option);
+        <BitTextField Underlined
+                      Label="@($"Option {oIndex + 1}")"
+                      @bind-Value="option.Value" />
+        <br />
+    }
+
+    <BitButton ButtonStyle="BitButtonStyle.Primary"
+               OnClick="() => AddOption(question)">
+        Add Option
+    </BitButton>
+
+    <br />
+    <br />
+}
+
+<BitButton ButtonStyle="BitButtonStyle.Standard"
+           OnClick="AddQuestion">
+    Add Question
+</BitButton>
+
+@code {
+    private List<QuestionField> questions = [new() { Text = "", Options = [new() { Value = "" }] }];
+
+    private void AddOption(QuestionField question)
+    {
+        question.Options.Add(new() { Value = "" });
+    }
+
+    private void AddQuestion()
+    {
+        questions.Add(new() { Text = "", Options = [new() { Value = "" }] });
+    }
+
+    private class QuestionField
+    {
+        public string? Text { get; set; }
+        public List<OptionField> Options { get; set; } = [];
+    }
+
+    private class OptionField
+    {
+        public string? Value { get; set; }
+    }
+}
